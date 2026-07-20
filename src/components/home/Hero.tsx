@@ -6,6 +6,7 @@ import { FadeIn } from "@/components/motion/FadeIn";
 export function Hero() {
   return (
     <div className="pf-radial relative overflow-hidden border-b border-border">
+      <div aria-hidden className="pf-grid pointer-events-none absolute inset-0 -z-10" />
       <Container className="py-24 sm:py-32">
         <FadeIn>
           <Badge>

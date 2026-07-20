@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { Icon } from "@/components/ui/Icon";
 import { statusLabel, type Product } from "@/lib/products";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -10,10 +11,10 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="flex items-center justify-between">
           <span
             aria-hidden
-            className="grid h-11 w-11 place-items-center rounded-xl text-2xl"
-            style={{ backgroundColor: `${product.accent}1a` }}
+            className="grid h-11 w-11 place-items-center rounded-xl"
+            style={{ backgroundColor: `${product.accent}1a`, color: product.accent }}
           >
-            {product.icon}
+            <Icon name={product.icon} size={22} />
           </span>
           <Badge>
             <span

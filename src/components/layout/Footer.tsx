@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { Logo } from "@/components/ui/Logo";
 import { site } from "@/lib/site";
 import { products } from "@/lib/products";
 
@@ -9,12 +10,7 @@ export function Footer() {
       <Container className="grid gap-8 py-12 sm:grid-cols-3">
         <div>
           <div className="flex items-center gap-2.5 font-semibold text-fg">
-            <span
-              aria-hidden
-              className="grid h-7 w-7 place-items-center rounded-md bg-brand text-white"
-            >
-              P
-            </span>
+            <Logo size={28} />
             {site.name}
           </div>
           <p className="mt-3 max-w-xs text-sm text-fg-muted">{site.description}</p>

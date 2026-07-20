@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { Icon } from "@/components/ui/Icon";
 import { statusLabel, type Product } from "@/lib/products";
 
 export function ProductDetail({ product }: { product: Product }) {
@@ -15,10 +16,10 @@ export function ProductDetail({ product }: { product: Product }) {
             <div className="flex items-center gap-4">
               <span
                 aria-hidden
-                className="grid h-14 w-14 place-items-center rounded-2xl text-3xl"
-                style={{ backgroundColor: `${product.accent}1a` }}
+                className="grid h-14 w-14 place-items-center rounded-2xl"
+                style={{ backgroundColor: `${product.accent}1a`, color: product.accent }}
               >
-                {product.icon}
+                <Icon name={product.icon} size={28} />
               </span>
               <Badge>
                 <span

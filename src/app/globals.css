@@ -57,3 +57,17 @@ body {
   background-clip: text;
   color: transparent;
 }
+
+/* Subtle engineering-blueprint dot grid, used as a decorative layer behind
+   hero sections. Applied to a dedicated aria-hidden element so its fade mask
+   never affects real content. */
+.pf-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--pf-fg) 10%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+}
