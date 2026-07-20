@@ -1,6 +1,8 @@
 // Product catalog — drives the home grid and each product page. Add a product
 // here and both the listing and its detail page update automatically.
 
+import type { IconName } from "@/components/ui/Icon";
+
 export type ProductStatus = "available" | "beta" | "coming-soon";
 
 export interface ProductFeature {
@@ -15,7 +17,7 @@ export interface Product {
   description: string;
   status: ProductStatus;
   accent: string; // CSS color used as the product accent
-  icon: string; // emoji marker (kept dependency-free)
+  icon: IconName; // monochrome icon key (see components/ui/Icon)
   highlights: string[];
   features: ProductFeature[];
   repo?: string;
@@ -30,7 +32,7 @@ export const products: Product[] = [
       "Data Gate turns a live PostgreSQL schema into a versioned contract, then guards it. Generate a contract from a database, verify conformance in CI, diff two schemas for breaking changes, and produce reports and documentation — all strictly read-only.",
     status: "available",
     accent: "#7c5cff",
-    icon: "🛡️",
+    icon: "shield",
     highlights: [
       "Strictly read-only — never writes to your database",
       "Contract-as-code, verified in every pipeline",
@@ -68,7 +70,7 @@ export const products: Product[] = [
       "Hermes Review orchestrates review and decision workflows across the platform — capturing sessions, votes and state transitions with a clean API and an auditable trail.",
     status: "beta",
     accent: "#22d3ee",
-    icon: "⚖️",
+    icon: "scale",
     highlights: [
       "Auditable decisions and state transitions",
       "API-first, backed by PostgreSQL",
