@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
+/*
+ * Patrick AI Factory — design tokens.
+ * A polished, dark-first platform identity (deep space background, violet brand,
+ * cyan accent). Tokens are exposed to Tailwind v4 via @theme so utilities like
+ * `text-fg`, `bg-surface`, `text-brand` are available across the app.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --pf-bg: #07070c;
+  --pf-surface: #101019;
+  --pf-surface-2: #16161f;
+  --pf-border: #262633;
+  --pf-fg: #ecedf5;
+  --pf-fg-muted: #9b9cb0;
+  --pf-brand: #7c5cff;
+  --pf-brand-strong: #6a45ff;
+  --pf-accent: #22d3ee;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--pf-bg);
+  --color-surface: var(--pf-surface);
+  --color-surface-2: var(--pf-surface-2);
+  --color-border: var(--pf-border);
+  --color-fg: var(--pf-fg);
+  --color-fg-muted: var(--pf-fg-muted);
+  --color-brand: var(--pf-brand);
+  --color-brand-strong: var(--pf-brand-strong);
+  --color-accent: var(--pf-accent);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--pf-border);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--pf-bg);
+  color: var(--pf-fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient brand glow used behind hero sections. */
+.pf-radial {
+  background:
+    radial-gradient(60rem 40rem at 50% -10%, color-mix(in oklab, var(--pf-brand) 22%, transparent), transparent),
+    radial-gradient(40rem 30rem at 85% 10%, color-mix(in oklab, var(--pf-accent) 12%, transparent), transparent);
+}
+
+.pf-gradient-text {
+  background: linear-gradient(90deg, var(--pf-fg), color-mix(in oklab, var(--pf-brand) 75%, white));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
