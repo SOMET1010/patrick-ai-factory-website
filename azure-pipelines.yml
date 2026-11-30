@@ -1,0 +1,46 @@
+# Patrick AI Factory website — quality gate Azure DevOps (modèle : maestro-quality, pipeline n° 44).
+# GitHub sert uniquement à héberger le code ; la CI est Azure Pipelines
+# (DevOps-ANSUT / PASS-Patrick-Dev, pipeline patrick-ai-factory-website-quality).
+# Étapes = scripts réellement présents dans package.json (pas de script de tests à ce jour).
+trigger:
+  branches:
+    include:
+      - main
+pr:
+  branches:
+    include:
+      - main
+
+name: patrick-ai-factory-website-quality-$(Date:yyyyMMdd)$(Rev:.r)
+
+pool:
+  vmImage: ubuntu-22.04
+
+variables:
+  CI: 'true'
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  - job: quality
+    displayName: 'TypeScript, lint, build'
+    timeoutInMinutes: 20
+    steps:
+      - checkout: self
+        clean: true
+
+      - task: NodeTool@0
+        displayName: 'Node.js 22'
+        inputs:
+          versionSpec: '22.x'
+
+      - bash: npm ci --no-audit --no-fund
+        displayName: 'Install locked dependencies (package-lock.json)'
+
+      - bash: npx tsc --noEmit
+        displayName: 'TypeScript strict'
+
+      - bash: npm run lint
+        displayName: 'ESLint'
+
+      - bash: npm run build
+        displayName: 'Production build (next build)'
